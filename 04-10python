@@ -1,0 +1,333 @@
+
+            #MEDIUM LEVEL QUESTIONS
+    
+# find all pairs in a list that sum up to a target value        
+def find_pairs(list,target):
+    pairs=[]
+    for i in range(len(list)):
+        for j in range(i+1,(len(list))):
+            if list[i]+list[j]==target:
+                pairs.append((list[i],list[j]))
+        return pairs
+numbers=[2,4,3,5,7,8,9]
+target=7
+print(find_pairs(numbers,target))   
+
+#Implement a program to rotate a list by k positions
+def rotate_list(list,k,direction="left"):
+    n=len(list)
+    k=k%n
+    if direction=="left":
+        return list[k:]+list[:k]
+    else:
+        return list[-k:]+list[:-k]
+numbers=[1,2,3,4,5,6,7]
+print(rotate_list(numbers,2,"left"))
+print(rotate_list(numbers,2,"right")) 
+
+#Find the missing number in a list of consecutive integers.
+def find_missing_number(lst):
+    n = len(lst) + 1
+    total_sum = n * (n + 1) // 2
+    actual_sum = sum(lst)
+    missing = total_sum - actual_sum
+    return missing
+
+numbers = [1, 2, 3, 5, 6]
+print("Missing number is:", find_missing_number(numbers))
+
+#check if two two strings are anagrams
+def are_anagrams(str1, str2):
+    str1 = str1.replace(" ", "").lower()
+    str2 = str2.replace(" ", "").lower()
+    return sorted(str1) == sorted(str2)
+s1 = "listen"
+s2 = "silent"
+print(are_anagrams(s1, s2))  
+
+#count the number of words in a sentence.
+def count_words(sentence):
+    words = sentence.split()   
+    return len(words)          
+sentence = "Python programming"
+print("Number of words:", count_words(sentence))
+
+#Remove all duplicates from a sentence
+def remove_duplicates(sentence):
+    words = sentence.split() 
+    seen = set()              
+    result = []
+    
+    for word in words:
+        if word not in seen:
+            result.append(word)
+            seen.add(word)   
+    
+    return ' '.join(result)      
+sentence = "I love Python and I love coding"
+print(remove_duplicates(sentence))
+
+#Given a dictionary, invert it (keys become values)
+def invert_dict_list(d):
+    inverted = {}
+    for k, v in d.items():
+        if v not in inverted:
+            inverted[v] = [k]
+        else:
+            inverted[v].append(k)
+    return inverted
+my_dict = {'a': 1, 'b': 2, 'c': 1}
+print(invert_dict_list(my_dict))
+
+#Find the intersection of two lists
+def intersection_lists(list1, list2):
+    return list(set(list1) & set(list2))  
+list1 = [1, 2, 3, 4, 5]
+list2 = [4, 5, 6, 7]
+print(intersection_lists(list1, list2))
+
+#Print the transpose of a matrix
+def transpose_matrix(matrix):
+    rows = len(matrix)
+    cols = len(matrix[0])
+    transposed = []
+    for j in range(cols):
+        new_row = []
+        for i in range(rows):
+            new_row.append(matrix[i][j])  
+        transposed.append(new_row)
+    return transposed
+matrix = [
+    [1, 2, 3],
+    [3, 4, 6],
+]
+result = transpose_matrix(matrix)
+for row in result:
+    print(row)
+
+#Implement bubble sort.  
+def bubble_sort(arr):
+    n = len(arr)
+    for i in range(n):
+        for j in range(0, n-i-1):
+            if arr[j] > arr[j+1]:
+                arr[j], arr[j+1] = arr[j+1], arr[j]
+numbers = [5, 2, 9, 1, 5]
+bubble_sort(numbers)
+print("Sorted list:", numbers)
+
+#Find the first non-repeating character in a string.
+def first_non_repeating_char(s):
+    freq = {}
+    for char in s:
+        if char in freq:
+            freq[char] += 1
+        else:
+            freq[char] = 1
+    for char in s:
+        if freq[char] == 1:
+            return char
+    return None 
+string = "programming"
+result = first_non_repeating_char(string)
+print("First non-repeating character:", result)
+
+#Find the longest word in a sentence
+def longest_word(sentence):
+    words = sentence.split()
+    max_len = 0
+    longest = ""
+    for word in words:
+        if len(word) > max_len:
+            max_len = len(word)
+            longest = word
+    return longest
+sentence = "Python programming is fun and interesting"
+result = longest_word(sentence)
+print("Longest word:", result)
+ 
+#Find the second smallest number in a list.
+def second_smallest(nums):
+    unique_nums = list(set(nums))
+    if len(unique_nums) < 2:
+        return None  
+    unique_nums.sort()
+    return unique_nums[1] 
+numbers = [4, 2, 1, 5, 2, 1]
+result = second_smallest(numbers)
+print("Second smallest number:", result)
+
+#Implement a program to check if a number is an Armstrong number.
+def is_armstrong(number):
+    digits = str(number)
+    n = len(digits)
+    total = sum(int(digit) ** n for digit in digits)
+    return total == number
+num = 153
+if is_armstrong(num):
+    print(num, "is an Armstrong number")
+else:
+    print(num, "is not an Armstrong number")
+
+          #EASY LEVEL QUESTIONS
+
+#check even or odd
+num = int(input("Enter a number: "))
+if num % 2 == 0:
+    print("it is Even")
+else:
+    print("it is Odd")
+
+#Find the maximum and minimum element in a list.  
+lst = [3, 7, 2, 9, 5]
+max_val = lst[0]
+min_val = lst[0]
+
+for num in lst:
+    if num > max_val:
+        max_val = num
+    if num < min_val:
+        min_val = num
+
+print("Maximum:", max_val)
+print("Minimum:", min_val)
+
+#Reverse a string without using slicing ( [::-1] ). 
+s = "python"
+rev = ""
+for char in s:
+    rev = char + rev
+
+if s == rev:
+    print(f"{s} is a palindrome")
+else:
+    print(f"{s} is not a palindrome")
+ 
+
+#Factorial
+n = 5
+factorial = 1
+for i in range(1, n+1):
+    factorial *= i
+print(f"Factorial of {n} is {factorial}")
+
+#Count the frequency of each character in a string.
+s = "hello"
+freq = {}
+for char in s:
+    if char in freq:
+        freq[char] += 1
+    else:
+        freq[char] = 1
+print(freq)
+
+#Find the second largest number in a list.
+lst = [4, 7, 1, 9, 5]
+largest = second = float('-inf')
+
+for num in lst:
+    if num > largest:
+        second = largest
+        largest = num
+    elif num > second and num != largest:
+        second = num
+
+print("Second largest:", second)
+
+#Count how many vowels and consonants are in a string.
+s = "hello world"
+vowels = "aeiouAEIOU"
+vowel_count = consonant_count = 0
+
+for char in s:
+    if char.isalpha():
+        if char in vowels:
+            vowel_count += 1
+        else:
+            consonant_count += 1
+
+print("Vowels:", vowel_count)
+print("Consonants:", consonant_count)
+
+#Calculate the sum of digits of a number.
+num = 1234
+sum_digits = 0
+while num > 0:
+    sum_digits += num % 10
+    num = num // 10
+print("Sum of digits:", sum_digits)
+
+#Print the multiplication table of a number.
+num = 5
+for i in range(1, 11):
+    print(f"{num} x {i} = {num*i}")
+
+#Find the largest word in a given sentence.
+sentence = "programming Python"
+words = sentence.split()
+largest_word = words[0]
+
+for word in words:
+    if len(word) > len(largest_word):
+        largest_word = word
+
+print("Largest word:", largest_word)
+
+#Remove all duplicate elements from a list.
+lst = [1, 2, 2, 3, 4, 4, 5]
+unique_lst = []
+for item in lst:
+    if item not in unique_lst:
+        unique_lst.append(item)
+print("List without duplicates:", unique_lst)
+
+
+#Sort a list without using Python’s built-in .sort().
+lst = [5, 2, 9, 1, 7]
+for i in range(len(lst)):
+    for j in range(i+1, len(lst)):
+        if lst[i] > lst[j]:
+            lst[i], lst[j] = lst[j], lst[i]
+print("Sorted list:", lst)
+
+
+#Merge two lists into a single sorted list.
+lst1 = [1, 4, 7]
+lst2 = [2, 5, 6]
+merged = lst1 + lst2
+for i in range(len(merged)):
+    for j in range(i+1, len(merged)):
+        if merged[i] > merged[j]:
+            merged[i], merged[j] = merged[j], merged[i]
+
+print("Merged & sorted list:", merged)
+
+
+#Check if a number is a prime number.
+num = 29
+if num > 1:
+    for i in range(2, int(num**0.5)+1):
+        if num % i == 0:
+            print(f"{num} is not prime")
+            break
+    else:
+        print(f"{num} is prime")
+else:
+    print(f"{num} is not prime")
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
